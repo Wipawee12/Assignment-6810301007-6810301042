@@ -1,16 +1,16 @@
-Feature: Filter movies by rating
-  As a concerned parent
-  So that I can quickly browse movies appropriate for my family
-  I want to see only movies with a chosen rating
+Feature: Sort movies
+  As a moviegoer
+  So that I can find new releases and browse the catalog by name
+  I want the movie list sorted newest first or alphabetically
 
-  Background:
-    Given a movie "Men In Black" rated "PG-13" released in 1997 is in the catalog
-    And a movie "Alien" rated "R" released in 1979 is in the catalog
+  Scenario: Happy path - the newest release comes first
+    Given a movie "Alien" rated "R" released in 1979 is in the catalog
+    And a movie "Men In Black" rated "PG-13" released in 1997 is in the catalog
+    And a movie "Aladdin" rated "G" released in 1992 is in the catalog
+    When I sort movies newest first
+    Then I should see the titles "Men In Black, Aladdin, Alien" in that order
 
-  Scenario: Happy path - only the chosen rating is shown
-    When I filter movies by rating "PG-13"
-    Then I should see "Men In Black"
-    And I should not see "Alien"
-  Scenario: Sad path - no movie has the chosen rating
-    When I filter movies by rating "G"
+  Scenario: Sad path - the catalog is empty
+    Given the catalog is empty
+    When I sort movies alphabetically
     Then I should see no movies
