@@ -1,6 +1,20 @@
 package th.ac.cdti.rottenpotatoes.kata;
 
-/** String calculator kata: sums the numbers in a string separated by commas or newlines. */
+import java.util.List;
+import java.util.stream.Collectors;
+import java.util.Arrays;
+
+
+/**
+ * Sums the numbers in {@code numbers}.
+ *
+ * @param numbers zero or more integers separated by a comma or a newline
+ * @return 0 for the empty string, otherwise the sum of all numbers
+ * @throws NullPointerException if {@code numbers} is null
+ * @throws IllegalArgumentException if any number is negative; the message lists every negative
+ *     number, for example {@code "negatives not allowed: -2, -3"}
+ * @throws NumberFormatException if a token is not an integer
+ */
 public final class StringCalculator {
 
     private StringCalculator() {}
@@ -10,10 +24,14 @@ public final class StringCalculator {
         if (numbers.isEmpty()) {
             return 0;
         }
-        int sum = 0;
-        for (String part : numbers.split("[,\n]")) {
-            sum += Integer.parseInt(part);
+        List<Integer> values = Arrays.stream(numbers.split("[,\n]"))
+                .map(Integer::parseInt)
+                .toList();
+        List<Integer> negatives = values.stream().filter(n -> n < 0).toList();
+        if (!negatives.isEmpty()) {
+            throw new IllegalArgumentException("negatives not allowed: "
+                    + negatives.stream().map(String::valueOf).collect(Collectors.joining(", ")));
         }
-        return sum;
+        return values.stream().mapToInt(Integer::intValue).sum();
     }
 }

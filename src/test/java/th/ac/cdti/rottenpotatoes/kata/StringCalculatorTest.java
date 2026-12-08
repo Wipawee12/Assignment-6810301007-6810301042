@@ -32,4 +32,10 @@ class StringCalculatorTest {
   }
   // TODO 5.6 negativesAreRejectedWithTheList: "1,-2,-3" throws IllegalArgumentException
   //     with the message "negatives not allowed: -2, -3"
+  @Test
+  void negativesAreRejected() {
+    assertThatThrownBy(() -> StringCalculator.add("1,-2,-3"))
+            .isInstanceOf(IllegalArgumentException.class)
+            .hasMessage("negatives not allowed: -2, -3");
+  }
 }
