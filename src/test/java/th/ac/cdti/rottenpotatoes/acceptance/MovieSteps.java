@@ -29,7 +29,7 @@ public class MovieSteps {
   }
 
   /** Keeps only the titles, because the Then steps compare titles. */
-  // @When("I filter movies by rating {string}")
+  @When("I filter movies by rating {string}")
   public void filterMoviesByRating(String label) {
     shown = new MovieCatalog(movies).byRating(Rating.fromLabel(label)).stream()
             .map(Movie::title)
