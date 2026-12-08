@@ -13,7 +13,7 @@ MovieCatalog from L2). There is no web page yet: the behaviour is checked throug
 
 ## Constraints
 No movie recommendations, login, or age profiles are required, and personal data must not be collected.
-Plain Java this week, no database.
+Plain Java this week, no database. The ratings are exactly G, PG, PG-13, R and NC-17.
 
 ## Open questions
 What should be displayed if there are no movies with that rating?
