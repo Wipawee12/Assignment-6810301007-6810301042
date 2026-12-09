@@ -1,5 +1,7 @@
 package th.ac.cdti.rottenpotatoes.domain;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -52,5 +54,15 @@ class ReleasePolicyTest {
             .isInstanceOf(NullPointerException.class);
     assertThatThrownBy(() -> ReleasePolicy.isAllowed(null, Rating.G))
             .isInstanceOf(NullPointerException.class);
+  }
+  /** The same boundary, one row per partition: the day before, the boundary day, well after. */
+  @ParameterizedTest(name = "released {0} -> rating required: {1}")
+  @CsvSource({
+          "1968-10-31, false",
+          "1968-11-01, true",
+          "1997-12-20, true"
+  })
+  void requiresRatingAtTheBoundary(LocalDate releaseDate, boolean expected) {
+    assertThat(ReleasePolicy.requiresRating(releaseDate)).isEqualTo(expected);
   }
 }
