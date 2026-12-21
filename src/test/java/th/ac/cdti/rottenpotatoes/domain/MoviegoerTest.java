@@ -7,18 +7,18 @@ import org.junit.jupiter.api.Test;
 
 class MoviegoerTest {
 
-    @Test
-    void keepsNameAndEmail() {
-        Moviegoer moviegoer = new Moviegoer("Alice", "alice@example.com");
+  @Test
+  void keepsNameAndEmail() {
+    Moviegoer moviegoer = new Moviegoer("Alice", "alice@example.com");
 
-        assertThat(moviegoer.name()).isEqualTo("Alice");
-        assertThat(moviegoer.email()).isEqualTo("alice@example.com");
-    }
+    assertThat(moviegoer.name()).isEqualTo("Alice");
+    assertThat(moviegoer.email()).isEqualTo("alice@example.com");
+  }
 
-    @Test
-    void rejectsAnEmailWithoutAtSign() {
-        assertThatThrownBy(() -> new Moviegoer("Alice", "alice.example.com"))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining("@");
-    }
+  @Test
+  void rejectsAnEmailWithoutAtSign() {
+    assertThatThrownBy(() -> new Moviegoer("Alice", "alice.example.com"))
+        .isInstanceOf(IllegalArgumentException.class)
+        .hasMessageContaining("@");
+  }
 }
