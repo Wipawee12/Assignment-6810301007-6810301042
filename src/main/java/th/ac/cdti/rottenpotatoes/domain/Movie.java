@@ -14,42 +14,42 @@ import java.util.Objects;
  * final and of an immutable type.
  */
 public record Movie(String title, Rating rating, String description, LocalDate releaseDate)
-        implements Comparable<Movie> {
+    implements Comparable<Movie> {
 
-    private static final int EARLIEST_RELEASE_YEAR = 1930;
+  private static final int EARLIEST_RELEASE_YEAR = 1930;
 
-    private static final Comparator<Movie> BY_TITLE_THEN_DATE =
-            Comparator.comparing(Movie::title, String.CASE_INSENSITIVE_ORDER)
-                    .thenComparing(Movie::title)
-                    .thenComparing(Movie::releaseDate);
+  private static final Comparator<Movie> BY_TITLE_THEN_DATE =
+      Comparator.comparing(Movie::title, String.CASE_INSENSITIVE_ORDER)
+          .thenComparing(Movie::title)
+          .thenComparing(Movie::releaseDate);
 
-    /**
-     * Validates and normalises the fields before the record is created.
-     *
-     * @throws NullPointerException if title or releaseDate is null
-     * @throws IllegalArgumentException if title is blank, the release year is before 1930, or the
-     *     rating is missing for a movie released on or after 1 November 1968
-     */
-    public Movie {
-        Objects.requireNonNull(title, "title");
-        Objects.requireNonNull(releaseDate, "releaseDate");
-        description = description == null ? "" : description;
-        if (title.isBlank()) {
-            throw new IllegalArgumentException("title must not be blank");
-        }
-        if (releaseDate.getYear() < EARLIEST_RELEASE_YEAR) {
-            throw new IllegalArgumentException(
-                    "releaseDate must not be before " + EARLIEST_RELEASE_YEAR);
-        }
-        if (!ReleasePolicy.isAllowed(releaseDate, rating)) {
-            throw new IllegalArgumentException(
-                    "rating is required for movies released on or after " + ReleasePolicy.MPAA_START);
-        }
-        title = title.strip();
+  /**
+   * Validates and normalises the fields before the record is created.
+   *
+   * @throws NullPointerException if title or releaseDate is null
+   * @throws IllegalArgumentException if title is blank, the release year is before 1930, or the
+   *     rating is missing for a movie released on or after 1 November 1968
+   */
+  public Movie {
+    Objects.requireNonNull(title, "title");
+    Objects.requireNonNull(releaseDate, "releaseDate");
+    description = description == null ? "" : description;
+    if (title.isBlank()) {
+      throw new IllegalArgumentException("title must not be blank");
     }
-
-    @Override
-    public int compareTo(Movie other) {
-        return BY_TITLE_THEN_DATE.compare(this, other);
+    if (releaseDate.getYear() < EARLIEST_RELEASE_YEAR) {
+      throw new IllegalArgumentException(
+          "releaseDate must not be before " + EARLIEST_RELEASE_YEAR);
     }
+    if (!ReleasePolicy.isAllowed(releaseDate, rating)) {
+      throw new IllegalArgumentException(
+          "rating is required for movies released on or after " + ReleasePolicy.MPAA_START);
+    }
+    title = title.strip();
+  }
+
+  @Override
+  public int compareTo(Movie other) {
+    return BY_TITLE_THEN_DATE.compare(this, other);
+  }
 }
