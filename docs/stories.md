@@ -1,6 +1,6 @@
 # User Stories (6 Stories — SMART & Prioritized)
 
-> จัดลำดับโดยทีมและผ่านการยืนยันจาก Customer Proxy แล้ว ทุกใบมีขนาดไม่เกิน 3 points และกำหนดส่งมอบภายใน **Iteration 1**
+> จัดลำดับโดยทีม (รอ customer proxy ยืนยัน) ทุกใบมีขนาดไม่เกิน 3 points และกำหนดส่งมอบภายใน **Iteration 1**
 
 | # | User Story (SMART) | Acceptance Criteria | Points | Priority | สถานะ |
 | :-: | :--- | :--- | :-: | :-: | :-: |
