@@ -13,7 +13,8 @@ import th.ac.cdti.rottenpotatoes.domain.MovieCatalog;
 import th.ac.cdti.rottenpotatoes.domain.Rating;
 
 /**
- * Step definitions for movie_filter.feature and movie_sort.feature, run against the domain.
+ * Step definitions for movie_filter.feature, movie_sort.feature, and movie_search.feature, run
+ * against the domain.
  */
 public class MovieSteps {
 
@@ -53,6 +54,16 @@ public class MovieSteps {
   @When("I sort movies alphabetically")
   public void sortMoviesAlphabetically() {
     shown = new MovieCatalog(movies).titlesSorted();
+  }
+
+  /**
+   * Searches movies by title ignoring case and keeps only their titles.
+   */
+  @When("I search movies by title {string}")
+  public void searchMoviesByTitle(String query) {
+    shown = new MovieCatalog(movies).findByTitle(query).stream()
+        .map(Movie::title)
+        .toList();
   }
 
   @Then("I should see {string}")
