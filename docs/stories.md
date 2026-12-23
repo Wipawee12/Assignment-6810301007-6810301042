@@ -26,9 +26,9 @@
 | :--- | :--- | :--- |
 | **S1** | `movie_filter.feature` ผ่าน Happy (`PG-13`) และ Sad (`G`) | ยังไม่มีพฤติกรรม `show all` เฉพาะเรตติ้งนั้น และยังไม่มีปุ่มแยกกลับหน้าหลัก |
 | **S2** | `movie_sort.feature` ผ่าน newest first (ใช้หนัง 3 เรื่อง) | ยังไม่มีเทสต์เพดาน 5 เรื่องเมื่อมีหนัง >5 เรื่อง และยังไม่มี `show all` ขยายทั้งหมดในหน้านั้น |
-| **S3** | `movie_search.feature` ผ่าน Happy (`"alien"`) และ Sad (`"NonExistentMovie"`) | ต้องตรวจยืนยันกับ `findByTitle` ว่าค้นบางส่วนได้จริงหรือไม่ |
+| **S3** | `movie_search.feature` ผ่าน Happy (`"alien"`) และ Sad (`"NonExistentMovie"`) | `findByTitle` เทียบชื่อเต็มเท่านั้น (ไม่สนตัวพิมพ์) ยังค้นบางส่วนไม่ได้ |
 | **S4** | `ReleasePolicyTest` (8 tests) ผ่านหมด | **Scope drift:** ลูกค้าขอให้บังคับ rating ทุกเรื่อง (ไม่ให้ผ่านถ้าไม่มี) ซึ่งต่างจากกฎวันตัด `1968-11-01` ที่เคยร่าง/เทสต์ไว้ |
-| **S5** | `MovieCatalogTest` (11 tests) ผ่านหมด | ต้องตรวจเงื่อนไขกันซ้ำว่าเช็ก `(title case-insensitive, releaseYear)` ตรงตามที่ลูกค้าสั่งหรือยัง |
+| **S5** | `MovieCatalogTest` (11 tests) ผ่านหมด | `MovieCatalog` ปฏิเสธชื่อซ้ำโดยไม่ดูปีฉาย จึงยังเพิ่มชื่อเดียวกันต่างปีไม่ได้ |
 | **S6** | `movie_sort.feature` มี Sad path (แคตตาล็อกว่าง) ผ่านแล้ว | ยังขาด Happy path เรียง A→Z, ฟีเจอร์สลับ Z→A และข้อความแจ้งเตือน `"ยังไม่มีหนังในคลัง"` |
 
 - **Jira (`SAM1`):** https://cdti-team-m1m48lcm.atlassian.net/issues?jql=issueKey%20in%20(SAM1-25%2CSAM1-26%2CSAM1-27%2CSAM1-28%2CSAM1-29%2CSAM1-30) (`SAM1-25` S1 – `SAM1-30` S6)

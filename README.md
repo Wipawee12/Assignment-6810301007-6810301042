@@ -14,14 +14,19 @@
 
 ---
 
+## สรุปงาน
+Iteration 0 รวบรวมความต้องการของผู้ปกครองที่ต้องการคัดหนังให้ลูกตาม rating เป็น User Story 6 ข้อ พร้อม storyboard และตารางความเสี่ยง ส่วน acceptance scenario เขียนด้วยภาษา Gherkin ซึ่งใช้คำสำคัญกำหนดโครงสร้างของข้อกำหนดที่รันได้ [2] และมีครอบคลุมบางส่วนของ S1–S3 และ S6 โค้ดยังไม่ได้ทำตาม AC ล่าสุดครบทุกข้อ (ดู [docs/stories.md](docs/stories.md)) ในกิจกรรม A1 ทีมเขียนสัญญาของ `findByRating` ก่อนโค้ด เพราะ specification ทำหน้าที่เป็นข้อตกลงระหว่างผู้เขียนเมธอดกับผู้เรียกใช้ [1]
+
+---
+
 ## เอกสารและลิงก์ที่เกี่ยวข้อง
 - **User Stories (S1–S6):** [docs/stories.md](docs/stories.md)
 - **Storyboard (S1–S6):** [docs/storyboard.md](docs/storyboard.md) (รูปภาพเก็บไว้ที่ `docs/images/`)
 - **Jira (`SAM1`):** [SAM1-25 ถึง SAM1-30](https://cdti-team-m1m48lcm.atlassian.net/issues?jql=issueKey%20in%20(SAM1-25%2CSAM1-26%2CSAM1-27%2CSAM1-28%2CSAM1-29%2CSAM1-30))
   - `SAM1-25`: S1 | `SAM1-26`: S2 | `SAM1-27`: S3 | `SAM1-28`: S4 | `SAM1-29`: S5 | `SAM1-30`: S6
   - *หมายเหตุ:* โปรเจกต์ Jira `SAM1` ใช้ Issue Type แบบ `Task` ร่วมกับ Labels (`story`, `icebox`, `1pt`/`2pts`) ตาม workflow ที่มีอยู่
-- **บันทึกการใช้ AI:** [AI_LOG.md](AI_LOG.md)
-- **บันทึกงาน A1:** [A1.md](A1.md)
+- **บันทึกการใช้ AI:** [docs/AI_LOG.md](docs/AI_LOG.md)
+- **บันทึกงาน A1:** [docs/A1.md](docs/A1.md)
 
 ---
 
@@ -44,3 +49,15 @@
 
 ```powershell
 .\mvnw.cmd -B clean test
+```
+
+---
+
+## การใช้ AI
+ทีมใช้ Claude และ Gemini ช่วยร่างและแก้ไขเอกสาร รวมถึงงานอื่นตามที่บันทึกไว้ใน [docs/AI_LOG.md](docs/AI_LOG.md)
+
+---
+
+## อ้างอิง
+1. MIT 6.005. (2016). *Reading 7: Designing specifications*. https://web.mit.edu/6.005/www/sp16/classes/07-designing-specs/
+2. Cucumber. (n.d.). *Gherkin reference*. https://cucumber.io/docs/gherkin/reference/
